@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdoptNet - Estadísticas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Estadísticas del Sistema</h1>
+        <p>Datos sobre las adopciones en nuestra plataforma</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="agregar.html">Agregar Aviso de Adopción</a></li>
+            <li><a href="listado.html">Ver Listado de Adopciones</a></li>
+            <li><a href="estadisticas.html">Estadísticas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <div class="grafico">
+                <h2>Avisos de Adopción por Día</h2>
+                <img src="graficos/avisos_diarios.JPG" alt="Gráfico de líneas - Avisos por día" width="500" height="500">
+            </div>
+
+            <div class="grafico">
+                <h2>Distribución por Tipo de Mascota</h2>
+                <img src="graficos/distribucion_mascotas.JPG" alt="Gráfico de torta - Gatos vs Perros" width="500" height="500">
+            </div>
+
+            <div class="grafico">
+                <h2>Avisos Mensuales por Tipo de Mascota</h2>
+                <img src="graficos/avisos_mensuales.JPG" alt="Gráfico de barras - Avisos mensuales" width="500" height="500">
+            </div>
+        </section>
+
+        <div class="botones-navegacion">
+            <button type="button" onclick="window.location.href='index.html'">Volver al Inicio</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

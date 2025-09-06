@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>AdoptNet - Agregar Aviso de Adopción</title>
+        <link rel="stylesheet" href= "styles.css">
+    </head>
+    <body>
+        <header>
+            <h1>Agregar Aviso de Adopción</h1>
+            <p>Rellena el formulario para publicar tu aviso</p>
+        </header>
+
+
+        <nav>
+            <ul>
+                <li><a href="index.html"> Inicio</a></li>
+                <li><a href= "agregar.html"> Agregar Aviso de Adopción</a></li>
+                <li><a href= "listado.html"> Ver Listado de Adopciones</a></li>
+                <li><a href= "estadisticas.html"> Estadísticas</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <form id="formulario-adopcion">
+                <!-- Primera sección -->
+                <div class="seccion">
+                    <h3>¿Dónde?</h3>
+                    
+                    <!-- Región -->
+                    <div class="campo">
+                        <label for="region">Región:</label>
+                        <select id="region" name="region">
+                            <option value="">Seleccione una región</option>
+                            <option value="rm">Región Metropolitana</option>
+                            <option value="valparaiso">Valparaíso</option>
+                            <option value="ohiggins">Libertador Bernardo O'Higgins</option>
+                            <option value="nuble">Ñuble</option>
+                            <option value="biobio">Biobío</option>
+                            <option value="araucania">La Araucanía</option>
+                        </select>
+                        <div class="error" id="error-region"></div>
+                    </div>
+
+                    <!-- Comuna -->
+                    <div class="campo">
+                        <label for="comuna">Comuna:</label>
+                        <select id="comuna" name="comuna">
+                            <option value="">Seleccione una comuna</option>
+                        </select>
+                        <div class="error" id="error-comuna"></div>
+                    </div>
+
+                    <!-- Sector -->
+                    <div class="campo">
+                        <label for="sector">Sector:</label>
+                        <input type="text" id="sector" name="sector" maxlength="100" placeholder="Opcional - Máximo 100 caracteres">
+                        <div class="error" id="error-sector"></div>
+                    </div> 
+                </div>
+
+                <!-- Segunda sección -->
+                <div class="seccion">
+                    <h3>¿Contacto de esta publicación?</h3>
+
+                    <!-- Nombre -->
+                    <div class="campo">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" minlength="3" maxlength="200">
+                        <div class="error" id="error-nombre"></div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="campo">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" maxlength="100">
+                        <div class="error" id="error-email"></div>
+                    </div>
+                    
+                    <!-- Num cel -->
+                    <div class="campo">
+                        <label for="celular">Número de celular:</label>
+                        <input type="tel" id="celular" name="celular" placeholder="Ejemplo: +569.12345678">
+                        <div class="error" id="error-celular"></div>
+                    </div>
+
+                    <!-- Contacto extra -->
+                    <div class="campo">
+                        <label for="contactar-por">Contactar por:</label>
+                        <select id="contactar-por" name="contactar-por">                
+                            <option value="">Seleccione método de contacto (opcional)</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="x">X</option>
+                            <option value="telegram">Telegram</option>
+                            <option value="tiktok">TikTok</option>
+                            <option value="otra">Otra</option>
+                        </select>    
+                        <div class="contacto-extra" id="contacto-extra" style="display: none;">
+                            <label for="contacto-id">ID o URL de contacto:</label>
+                            <input type="text" id="contacto-id" name="contacto-id" maxlength="50" minlength="4">
+                        </div>   
+                        <div class="error" id="error-contacto"></div>   
+                    </div>                                  
+                </div>
+
+                <!-- Tercera sección -->
+                <div class="seccion">
+                    <h3>¿Qué mascota ofrece en adopción?</h3>
+                    
+                    <!-- dropdown list tipo mascota -->
+                    <div class="campo">
+                        <label for="tipo">Tipo:</label>
+                        <select id="tipo" name="tipo">
+                            <option value="">Seleccione tipo de mascota</option>
+                            <option value="gato">Gato</option>
+                            <option value="perro">Perro</option>
+                        </select>
+                        <div class="error" id="error-tipo"></div>
+                    </div>  
+
+                    <!-- Intentar cambiar después con más tiempo a radio button
+                    <div class="campo">
+                        <label for="tipo">Tipo:</label>
+                            <input type="radio" name="tipo" value="gato"> Gato(s)
+                            <input type="radio" name="tipo" value="perro"> Perro(s)
+                        <div class="error" id="error-tipo"></div>
+                    </div>       -->                 
+
+                    <!-- Cantidad -->
+                    <div class="campo">
+                        <label for="cantidad">Cantidad:</label>
+                        <input type="number" id="cantidad" name="cantidad" min="1">
+                        <div class="error" id="error-cantidad"></div>
+                    </div>                
+
+                    <!-- Edad -->
+                    <div class="campo">
+                        <label for="edad">Edad:</label>
+                        <input type="number" id="edad" name="edad" min="1">
+                        <div class="error" id="error-edad"></div>
+                    </div>     
+                    
+                    <!-- dropdown list unidad de medida de edad -->
+                    <div class="campo">
+                        <label for="unidad-edad">Unidad medida edad:</label>
+                        <select id="unidad-edad" name="unidad-edad">
+                            <option value="">Seleccione unidad</option>
+                            <option value="meses">Meses</option>
+                            <option value="años">Años</option>
+                        </select>
+                        <div class="error" id="error-unidad-edad"></div>
+                    </div> 
+
+
+                    <!-- Este también
+                    <div class="campo">
+                        <label for="unidad-edad">Unidad medida edad:</label>
+                            <input type="radio" name="unidad-edad" value="meses"> Meses
+                            <input type="radio" name="unidad-edad" value="años"> Años
+                        <div class="error" id="error-unidad-edad"></div>
+                    </div>        
+                    -->
+
+                    <!-- Fecha disponible entrega -->
+                    <div class="campo">
+                        <label for="fecha-entrega">Fecha disponible para entrega:</label>
+                        <input type="datetime-local" id="fecha-entrega" name="fecha-entrega">
+                        <div class="error" id="error-fecha-entrega"></div>
+                    </div>        
+                    
+                    <!-- Cuadro de descripción -->
+                    <div class="campo">
+                        <label for="descripcion">Descripción:</label>
+                        <textarea id="descripcion" name="descripcion" rows="10" cols="50" placeholder="Opcional - describa la(s) mascota(s)"></textarea>
+                        <div class="error" id="error-descripcion"></div>
+                    </div>           
+                    
+                    <!-- Fotos -->
+                    <div class="campo">
+                        <label>Fotos (5 máximo):</label>
+                        <div id="fotos-container">
+                            <div class="foto-container">
+                                <input type="file" name="fotos" accept="image/*" class="foto-input">
+                            </div>
+                        </div>
+                        <button type="button" id="agregar-foto">Agregar otra foto</button>
+                        <div class="error" id="error-fotos"></div>
+                    </div>     
+                </div>
+
+                <button type="submit" id="btn-enviar">Agregar este aviso de adopción</button>             
+            </form>
+
+            <!-- Confirmación -->
+            <div class="confirmacion" id="modal-confirmacion">
+                <div class="confirmacion-content">
+                    <h3>¿Está seguro que desea agregar este aviso de adopción?</h3>
+                    <button type="button" id="confirmar-si">Sí, estoy seguro</button>
+                    <button type="button" id="confirmar-no">No, no estoy seguro, quiero volver al formulario</button>
+                </div>
+            </div>
+
+            <!-- Mensaje de éxito -->
+            <div class="exito" id="mensaje-exito">
+                <h3>¡Hemos recibido la información de adopción, muchas gracias y suerte!</h3>
+                <button type="button" id="volver-portada">Volver al Inicio</button>
+            </div>         
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
