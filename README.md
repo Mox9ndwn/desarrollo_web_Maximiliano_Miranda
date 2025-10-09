@@ -10,3 +10,5 @@ Host: localhost, Name: tarea2, Port: 3306, Username: root, y Password: pass .
 - Se insertaron casi los mismos anuncios de la tarea 1 a la tarea 2, pero esta vez hacia el servidor. Se agregó uno extra para mostrar el paginador en el listado.
 
 - En el enunciado se menciona sobre checkear el validador de HTML, pero muchos de los errores que aparecen son por la adaptación a Jinja, entonces no estoy muy seguro de qué ocurre en ese caso.
+
+- En la corrección de la tarea 1, se me descontó por "No permite varios 'Contactar por', deberían ser máximo 5", y ahora que queda poco tiempo me acordé :c, por lo que aún queda pendiente pero será correjido sí o sí para la tarea 3.
