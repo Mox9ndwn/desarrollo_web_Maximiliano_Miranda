@@ -2,6 +2,7 @@
 
 El proyecto corresponde al prototipo de una aplicación web para la gestión de adopción de mascotas, de nombre preliminar AdoptNet.
 
+Tarea 1:
 Cuenta con la siguiente estructura:
 - index.html: Pantalla de inicio con mensaje de bienvenida, menú de navegación y tabla no interactuable con los últimos avisos de adopción.
 - agregar.html: Formulario para agregar un aviso de adopción, con validaciones por separado en JavaScript.
@@ -20,3 +21,8 @@ Otras decisiones de diseño y notas se tienen que:
 - Los gráficos se implementaron como imágenes estáticas, intentando coincidir con los datos inventados anteriormente.
 - No están implementadas todas las regiones y comunas en el formulario.
 - Iba originalmente implementar radio buttons a alguans opciones en el formulario, pero me quedé atascado un tiempo, así que queda pendiente.
+
+Tarea 2:
+
+- Me guié con el video del auxiliar para la instalación y configuración de MySQL, por lo que no me dí cuenta que tenía que haber usado ccredenciales específicas (específicamente para username y password). Por ende, al conectar server quedó con las siguientes credenciales:
+Host: localhost, Name: tarea2, Port: 3306, Username: root, y Password: pass .

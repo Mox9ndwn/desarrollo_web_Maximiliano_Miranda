@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}AdoptNet - Inicio{% endblock %}
+
+{% block header_title %}AdoptNet{% endblock %}
+{% block header_subtitle %}¡Bienvenido a AdoptNet, donde te espera tu siguiente mascota! 🐕🐈{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Últimos Avisos de Adopción</h2>
+    
+    {% if avisos %}
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha publicación</th>
+                <th>Comuna</th>
+                <th>Sector</th>
+                <th>Cantidad Tipo Edad</th>
+                <th>Foto</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aviso in avisos %}
+            <tr>
+                <td>{{ aviso.fecha_ingreso|formatear_fecha }}</td>
+                <td>{{ aviso.comuna.nombre }}</td>
+                <td>{{ aviso.sector or 'Sin especificar' }}</td>
+                <td>
+                    {{ aviso.cantidad }} {{ aviso.tipo }}{% if aviso.cantidad > 1 %}s{% endif %}, 
+                    {{ aviso.edad }} {{ aviso.unidad_medida|unidad_edad_texto }}
+                </td>
+                <td>
+                    {% if aviso.fotos %}
+                        <img src="{{ url_for('static', filename=aviso.fotos[0].ruta_archivo) }}" 
+                             alt="Foto de {{ aviso.tipo }}" 
+                             width="50" height="50">
+                    {% else %}
+                        <span>Sin foto</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="no-data">No hay avisos de adopción disponibles aún.</p>
+    {% endif %}
+</section>
+{% endblock %}

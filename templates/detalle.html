@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}AdoptNet - Detalle de Adopción{% endblock %}
+
+{% block header_title %}Detalle del Aviso de Adopción{% endblock %}
+
+{% block content %}
+<div class="detalle-adopcion">
+    <h2>Información Completa del Aviso</h2>
+    
+    <div class="info-basica">
+        <h3>Información Básica</h3>
+        <p><strong>Fecha de Publicación:</strong> {{ aviso.fecha_ingreso|formatear_fecha }}</p>
+        <p><strong>Fecha de Entrega:</strong> {{ aviso.fecha_entrega|formatear_fecha }}</p>
+        <p><strong>Ubicación:</strong> {{ aviso.comuna.nombre }}, {{ aviso.comuna.region.nombre }}</p>
+        {% if aviso.sector %}
+        <p><strong>Sector:</strong> {{ aviso.sector }}</p>
+        {% endif %}
+    </div>
+    
+    <div class="info-mascota">
+        <h3>Información de la Mascota</h3>
+        <p><strong>Tipo:</strong> {{ aviso.tipo|capitalize }}</p>
+        <p><strong>Cantidad:</strong> {{ aviso.cantidad }}</p>
+        <p><strong>Edad:</strong> {{ aviso.edad }} {{ aviso.unidad_medida|unidad_edad_texto }}</p>
+        {% if aviso.descripcion %}
+        <p><strong>Descripción:</strong> {{ aviso.descripcion }}</p>
+        {% endif %}
+    </div>
+    
+    <div class="info-contacto">
+        <h3>Información de Contacto</h3>
+        <p><strong>Nombre:</strong> {{ aviso.nombre }}</p>
+        <p><strong>Email:</strong> {{ aviso.email }}</p>
+        {% if aviso.celular %}
+        <p><strong>Celular:</strong> {{ aviso.celular }}</p>
+        {% endif %}
+        {% if aviso.contactos %}
+        <p><strong>Otros métodos de contacto:</strong></p>
+        <ul>
+            {% for contacto in aviso.contactos %}
+            <li>{{ contacto.nombre }}: {{ contacto.identificador }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    
+    {% if aviso.fotos %}
+    <div class="fotos">
+        <h3>Fotografías ({{ aviso.fotos|length }})</h3>
+        <div class="galeria-fotos">
+            {% for foto in aviso.fotos %}
+            <img src="{{ url_for('static', filename=foto.ruta_archivo) }}" 
+                 alt="Foto de {{ aviso.tipo }}" 
+                 class="foto-detalle" 
+                 width="320" 
+                 height="240"
+                 onclick="ampliarFoto('{{ url_for('static', filename=foto.ruta_archivo) }}')">
+            {% endfor %}
+        </div>
+        <p><em>Haga clic en cualquier foto para verla en tamaño grande</em></p>
+    </div>
+    {% endif %}
+</div>
+
+<div class="botones-navegacion">
+    <button type="button" onclick="window.location.href='{{ url_for('listado') }}'">Volver al Listado</button>
+    <button type="button" onclick="window.location.href='{{ url_for('index') }}'">Volver al Inicio</button>
+</div>
+
+<!-- Modal para foto ampliada -->
+<div class="modal-foto" id="modal-foto">
+    <img id="foto-ampliada" src="" alt="Foto ampliada">
+    <button type="button" id="cerrar-foto">Cerrar</button>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function ampliarFoto(src) {
+    const modal = document.getElementById('modal-foto');
+    const img = document.getElementById('foto-ampliada');
+    img.src = src;
+    modal.style.display = 'flex';
+}
+
+document.getElementById('cerrar-foto').onclick = function() {
+    document.getElementById('modal-foto').style.display = 'none';
+};
+
+document.getElementById('modal-foto').onclick = function(e) {
+    if (e.target === this) {
+        this.style.display = 'none';
+    }
+};
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        document.getElementById('modal-foto').style.display = 'none';
+    }
+});
+</script>
+{% endblock %}
