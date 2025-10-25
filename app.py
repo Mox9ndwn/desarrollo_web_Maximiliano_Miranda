@@ -195,6 +195,166 @@ def estadisticas():
     """Ruta para mostrar estadísticas (pendiente para tarea 3)"""
     return render_template('estadisticas.html')
 
+
+# API para estadísticas
+
+@app.route('/api/estadisticas/avisos-por-dia')
+def api_avisos_por_dia():
+    try:
+        from sqlalchemy import func, cast, Date
+        
+        # Agrupar avisos por fecha (solo día, sin hora)
+        resultados = db.session.query(
+            cast(AvisoAdopcion.fecha_ingreso, Date).label('fecha'),
+            func.count(AvisoAdopcion.id).label('cantidad')
+        ).group_by('fecha').order_by('fecha').all()
+        
+        # Formatear respuesta
+        datos = [{
+            'fecha': resultado.fecha.strftime('%Y-%m-%d'),
+            'cantidad': resultado.cantidad
+        } for resultado in resultados]
+        
+        return jsonify(datos)
+    except Exception as e:
+        print(f"Error en avisos por día: {str(e)}")
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/api/estadisticas/avisos-por-tipo')
+def api_avisos_por_tipo():
+    try:
+        from sqlalchemy import func
+        
+        # Agrupar avisos por tipo
+        resultados = db.session.query(
+            AvisoAdopcion.tipo,
+            func.count(AvisoAdopcion.id).label('cantidad')
+        ).group_by(AvisoAdopcion.tipo).all()
+        
+        # Formatear respuesta
+        datos = [{
+            'tipo': resultado.tipo,
+            'cantidad': resultado.cantidad
+        } for resultado in resultados]
+        
+        return jsonify(datos)
+    except Exception as e:
+        print(f"Error en avisos por tipo: {str(e)}")
+        return jsonify({'error': str(e)}), 500
+    
+@app.route('/api/estadisticas/avisos-mensuales')
+def api_avisos_mensuales():
+    try:
+        from sqlalchemy import func, extract
+        
+        # Agrupar por año-mes y tipo
+        resultados = db.session.query(
+            extract('year', AvisoAdopcion.fecha_ingreso).label('anio'),
+            extract('month', AvisoAdopcion.fecha_ingreso).label('mes'),
+            AvisoAdopcion.tipo,
+            func.count(AvisoAdopcion.id).label('cantidad')
+        ).group_by('anio', 'mes', AvisoAdopcion.tipo).order_by('anio', 'mes').all()
+        
+        # Formatear respuesta
+        datos = [{
+            'anio': int(r.anio),
+            'mes': int(r.mes),
+            'tipo': r.tipo,
+            'cantidad': r.cantidad
+        } for r in resultados]
+        
+        return jsonify(datos)
+    except Exception as e:
+        print(f"Error en avisos mensuales: {str(e)}")
+        return jsonify({'error': str(e)}), 500
+    
+
+# API para comentarios
+
+@app.route('/api/comentarios/<int:aviso_id>')
+def api_obtener_comentarios(aviso_id):
+    try:
+        from models import Comentario
+        
+        comentarios = Comentario.query.filter_by(aviso_id=aviso_id).order_by(
+            Comentario.fecha.desc()
+        ).all()
+        
+        datos = [{
+            'id': c.id,
+            'nombre': c.nombre,
+            'texto': c.texto,
+            'fecha': c.fecha.strftime('%Y-%m-%d %H:%M:%S')
+        } for c in comentarios]
+        
+        return jsonify(datos)
+    except Exception as e:
+        print(f"Error obteniendo comentarios: {str(e)}")
+        return jsonify({'error': str(e)}), 500
+    
+@app.route('/api/comentarios/agregar', methods=['POST'])
+def api_agregar_comentario():
+    try:
+        from models import Comentario
+        import json
+        
+        # Obtener datos del request
+        datos = request.get_json()
+        
+        # Validaciones comentario
+        errores = {}
+        
+        nombre = datos.get('nombre', '').strip()
+        if not nombre or len(nombre) < 3:
+            errores['nombre'] = 'El nombre debe tener al menos 3 caracteres'
+        elif len(nombre) > 80:
+            errores['nombre'] = 'El nombre no puede tener más de 80 caracteres'
+        
+        texto = datos.get('texto', '').strip()
+        if not texto or len(texto) < 5:
+            errores['texto'] = 'El comentario debe tener al menos 5 caracteres'
+        elif len(texto) > 300:
+            errores['texto'] = 'El comentario no puede tener más de 300 caracteres'
+        
+        aviso_id = datos.get('aviso_id')
+        if not aviso_id:
+            errores['aviso_id'] = 'ID de aviso es requerido'
+        else:
+            # Verificar que el aviso existe
+            aviso = AvisoAdopcion.query.get(aviso_id)
+            if not aviso:
+                errores['aviso_id'] = 'El aviso no existe'
+        
+        if errores:
+            return jsonify({'success': False, 'errores': errores}), 400
+        
+        # Crear nuevo comentario
+        nuevo_comentario = Comentario(
+            nombre=nombre,
+            texto=texto,
+            fecha=datetime.now(),
+            aviso_id=aviso_id
+        )
+        
+        db.session.add(nuevo_comentario)
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'comentario': {
+                'id': nuevo_comentario.id,
+                'nombre': nuevo_comentario.nombre,
+                'texto': nuevo_comentario.texto,
+                'fecha': nuevo_comentario.fecha.strftime('%Y-%m-%d %H:%M:%S')
+            }
+        })
+        
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error agregando comentario: {str(e)}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
 # API para obtener comunas por región (AJAX)
 @app.route('/api/comunas/<int:region_id>')
 def api_comunas(region_id):

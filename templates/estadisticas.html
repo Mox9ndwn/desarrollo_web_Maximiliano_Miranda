@@ -7,28 +7,31 @@
 
 {% block content %}
 <section>
-    <p><em>Las estadísticas estarán disponibles en la próxima tarea</em></p>
-    
     <div class="grafico">
         <h2>Avisos de Adopción por Día</h2>
-        <p><em>Gráfico de líneas que muestra la cantidad de avisos publicados por día</em></p>
-        <!-- Aquí irán los gráficos en la tarea 3 -->
+        <canvas id="grafico-lineas" width="800" height="400"></canvas>
     </div>
 
     <div class="grafico">
         <h2>Distribución por Tipo de Mascota</h2>
-        <p><em>Gráfico de torta que muestra el porcentaje de avisos por tipo de mascota</em></p>
-        <!-- Aquí irán los gráficos en la tarea 3 -->
+        <canvas id="grafico-torta" width="300" height="300"></canvas>
     </div>
 
     <div class="grafico">
         <h2>Avisos Mensuales por Tipo de Mascota</h2>
-        <p><em>Gráfico de barras que compara avisos de gatos y perros por mes</em></p>
-        <!-- Aquí irán los gráficos en la tarea 3 -->
+        <canvas id="grafico-barras" width="800" height="400"></canvas>
     </div>
 </section>
 
 <div class="botones-navegacion">
     <button type="button" onclick="window.location.href='{{ url_for('index') }}'">Volver al Inicio</button>
 </div>
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script> <!-- Chart.js desde cdn.jsdelivr -->
+<script src="{{ url_for('static', filename='js/estadisticas.js') }}"></script>
+
 {% endblock %}

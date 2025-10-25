@@ -63,6 +63,41 @@
     {% endif %}
 </div>
 
+<!-- Caja de comentarios -->
+ <div class="seccion-comentarios">
+    <h2>Comentarios</h2>
+    
+    <!-- Formulario para agregar comentario -->
+    <div class="agregar-comentario">
+        <h3>Agregar un comentario</h3>
+        <form id="form-comentario">
+            <input type="hidden" id="aviso-id" value="{{ aviso.id }}">
+            
+            <div class="campo">
+                <label for="comentario-nombre">Nombre:</label>
+                <input type="text" id="comentario-nombre" maxlength="80" required> <!-- Nombre máximo 80 caracteres-->
+                <div class="error" id="error-comentario-nombre"></div>
+            </div>
+            
+            <div class="campo">
+                <label for="comentario-texto">Comentario:</label>
+                <textarea id="comentario-texto" rows="4" cols="50" maxlength="300" required></textarea>
+                <div class="error" id="error-comentario-texto"></div>
+            </div>
+            
+            <button type="submit" class="btn-comentar">Agregar comentario</button>
+        </form>
+    </div>
+    
+    <!-- Listado de comentarios -->
+    <div class="listado-comentarios">
+        <h3>Comentarios anteriores</h3>
+        <div id="comentarios-container">
+            <p class="cargando">Cargando comentarios...</p>
+        </div>
+    </div>
+</div>
+
 <div class="botones-navegacion">
     <button type="button" onclick="window.location.href='{{ url_for('listado') }}'">Volver al Listado</button>
     <button type="button" onclick="window.location.href='{{ url_for('index') }}'">Volver al Inicio</button>
@@ -76,28 +111,8 @@
 {% endblock %}
 
 {% block scripts %}
-<script>
-function ampliarFoto(src) {
-    const modal = document.getElementById('modal-foto');
-    const img = document.getElementById('foto-ampliada');
-    img.src = src;
-    modal.style.display = 'flex';
-}
+<script> const avisoId = {{ aviso.id }}; </script>
 
-document.getElementById('cerrar-foto').onclick = function() {
-    document.getElementById('modal-foto').style.display = 'none';
-};
+<script src="{{ url_for('static', filename='js/detalle.js') }}"></script>
 
-document.getElementById('modal-foto').onclick = function(e) {
-    if (e.target === this) {
-        this.style.display = 'none';
-    }
-};
-
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-        document.getElementById('modal-foto').style.display = 'none';
-    }
-});
-</script>
 {% endblock %}

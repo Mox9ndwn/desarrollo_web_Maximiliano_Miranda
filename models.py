@@ -36,6 +36,7 @@ class AvisoAdopcion(db.Model):
     unidad_medida = db.Column(db.Enum('a', 'm'), nullable=False)  # a= años, m= meses
     fecha_entrega = db.Column(db.DateTime, nullable=False)
     descripcion = db.Column(db.Text(500), nullable=True)
+    # (posiblemente pendiente)
     
     # Relaciones
     fotos = db.relationship('Foto', backref='aviso', lazy=True, cascade='all, delete-orphan')
@@ -56,3 +57,15 @@ class ContactarPor(db.Model):
     nombre = db.Column(db.Enum('whatsapp', 'telegram', 'X', 'instagram', 'tiktok', 'otra'), nullable=False)
     identificador = db.Column(db.String(150), nullable=False)
     aviso_id = db.Column(db.Integer, db.ForeignKey('aviso_adopcion.id'), nullable=False)
+
+class Comentario(db.Model):
+    __tablename__ = 'comentario'
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    nombre = db.Column(db.String(80), nullable=False)
+    texto = db.Column(db.String(300), nullable=False)
+    fecha = db.Column(db.TIMESTAMP, nullable=False, default=datetime.now)
+    aviso_id = db.Column(db.Integer, db.ForeignKey('aviso_adopcion.id'), nullable=False)
+
+    # Relación con avisos
+    aviso = db.relationship('AvisoAdopcion', backref=db.backref('comentarios', lazy=True))

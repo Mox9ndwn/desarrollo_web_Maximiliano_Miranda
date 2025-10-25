@@ -254,3 +254,91 @@ button:disabled {
         padding: 15px;
     }
 }
+
+
+/* Estilos para comentarios */
+.seccion-comentarios {
+    margin: 40px 0;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.agregar-comentario {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.agregar-comentario h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.btn-comentar {
+    background-color: #c96c2b;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.listado-comentarios h3 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.comentario-item {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.comentario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.comentario-fecha {
+    color: #6c757d;
+    font-size: 0.9em;
+}
+
+.comentario-texto {
+    color: #495057;
+    line-height: 1.6;
+}
+
+.no-comentarios, .cargando {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 20px;
+}
+
+
+/* Estilos para gráficos */
+.grafico {
+    margin: 40px 0;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.grafico h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.grafico canvas {
+    max-width: 100%;
+    height: auto !important;
+}
