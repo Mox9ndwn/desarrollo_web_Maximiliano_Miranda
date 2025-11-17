@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Avisos - AdoptNet</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <!-- Estilos para la tabla de evaluación -->
+    <style>
+        .tabla-evaluacion {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .tabla-evaluacion th,
+        .tabla-evaluacion td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #b5b5b5;
+        }
+        
+        .tabla-evaluacion th {
+            background-color: #faae5c;
+            color: white;
+        }
+        
+        .tabla-evaluacion tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .btn-evaluar {
+            background-color: #c96c2b;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        
+        .nota-promedio {
+            font-weight: bold;
+            color: #c96c2b;
+            font-size: 1.1em;
+        }
+        
+        .sin-nota {
+            color: #6c757d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Evaluación de Avisos de Adopción</h1>
+        <p>Califica los avisos de adopción del 1 al 7</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a th:href="@{/}">Evaluación</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Listado de Avisos</h2>
+            
+            <table class="tabla-evaluacion" id="tabla-evaluacion">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha publicación</th>
+                        <th>Sector</th>
+                        <th>Cantidad</th>
+                        <th>Tipo Edad</th>
+                        <th>Comuna</th>
+                        <th>Nota</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="aviso : ${avisos}">
+                        <td th:text="${aviso.id}">1</td>
+                        <td th:text="${#temporals.format(aviso.fechaIngreso, 'yyyy-MM-dd')}">2025-06-02</td>
+                        <td th:text="${aviso.sector != null ? aviso.sector : 'Sin especificar'}">Beauchef 850</td>
+                        <td th:text="${aviso.cantidad}">1</td>
+                        <td>
+                            <span th:text="${aviso.tipo}">gato</span>
+                            <span th:text="${aviso.edad}">2</span>
+                            <span th:text="${aviso.unidadMedida == 'm' ? 'meses' : 'años'}">meses</span>
+                        </td>
+                        <td th:text="${aviso.comuna.nombre}">Santiago</td>
+                        <td>
+                            <span th:id="'promedio-' + ${aviso.id}">
+                                <span th:if="${promedios.get(aviso.id) != null}" 
+                                      class="nota-promedio"
+                                      th:text="${#numbers.formatDecimal(promedios.get(aviso.id), 1, 1)}">6.0</span>
+                                <span th:if="${promedios.get(aviso.id) == null}" 
+                                      class="sin-nota">-</span>
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn-evaluar" 
+                                    th:attr="data-aviso-id=${aviso.id}"
+                                    onclick="evaluarAviso(this)">
+                                evaluar
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Referencia al JavaScript externo -->
+    <script th:src="@{/js/evaluacion.js}"></script>
+</body>
+</html>
